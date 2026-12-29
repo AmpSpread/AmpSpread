@@ -1,7 +1,7 @@
 # Install or update AmpSpread
 
 1. Open the project's Releases page and expand **Assets**.
-2. Download **AmpSpread-v9.8.66-Windows-x64.zip**. GitHub's automatic **Source code**
+2. Download **AmpSpread-v9.9.0-Windows-x64.zip**. GitHub's automatic **Source code**
    ZIP contains this documentation repository, not the runnable application.
 3. Extract the ZIP into a folder you can write to.
 4. Close any older AmpSpread window, then run **AmpSpread.exe**.
@@ -10,16 +10,17 @@ The build is for Windows x64. No installer or bundled kernel driver is included.
 Live PSU measurements require a compatible PSU's USB telemetry connection.
 Optional NVIDIA readings use the installed GPU driver; no external monitoring
 app or sensor service is required. Monitoring starts automatically when the
-application opens. Hotspot access may require the included explicit administrator
-launcher, depending on the driver; ordinary PSU monitoring runs normally.
+application opens. GPU sensor availability depends on the NVIDIA driver and its permissions.
+
+If you are replacing a 9.9.0 preview, install the release manually because the version number is unchanged. If you use startup at sign-in, save Settings from the new copy to register its path. See the [session guide](SESSION_GUIDE.md).
 
 To monitor the second PSU socket, enable **PSU 12V-2x6 port 2 (off: port 1)**
-in Settings / Tools, save settings and restart. The active session retains its
+in Settings, save settings and restart. The active session retains its
 selected port through reconnects.
 
 ## In-app updates (v9.7.5 onward)
 
-Open **Settings / Tools → Check for updates**. The update screen displays the
+Open **Settings → Check for updates**. The update screen displays the
 GitHub changelog and the Windows x64 download size. Choose **Download update**;
 monitoring continues while the ZIP downloads and its SHA-256 checksum is checked. Current updaters also verify the package's Ed25519 signature bound to its version and EXE digest.
 
@@ -53,7 +54,7 @@ folder if you want an independent copy of your settings and recordings.
 Each release includes `SHA256SUMS.txt`. In PowerShell, run:
 
 ```powershell
-Get-FileHash .\AmpSpread-v9.8.66-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\AmpSpread-v9.9.0-Windows-x64.zip -Algorithm SHA256
 ```
 
 Compare the result with the release's checksum file. The EXE checksum is also
@@ -62,13 +63,13 @@ published copy; it is not a publisher identity certificate or a safety verdict.
 
 ## Windows security messages
 
-v9.8.66 is not Authenticode-signed. SmartScreen reputation warnings and Smart App
+v9.9.0 is not Authenticode-signed. SmartScreen reputation warnings and Smart App
 Control blocks are different Windows protections. A legitimate unsigned app
 can still be blocked, and a GitHub download does not bypass either system.
 If Windows blocks this build, it may not be usable under your current policy.
 There is no compatibility setting in AmpSpread that makes it trusted.
 
-If the message says **“An Application Control policy has blocked this file”**, this is a Windows launch-policy decision, not a failed network download. The updater keeps/restores the previous EXE when it can confirm launch failure. The current build remains unsigned; trusted publisher signing is the distribution fix, subject to your Windows policy. Manual extraction or downloading again does not grant trust.
+If the message says **“An Application Control policy has blocked this file”**, this is a Windows launch-policy decision, not a failed network download. The updater keeps/restores the previous EXE when it can confirm launch failure. The app’s updater signature does not grant Windows publisher trust. Manual extraction or downloading again does not grant trust.
 
 The new preflight is implemented in v9.7.7. It cannot change the updater already running in v9.7.5/v9.7.6 for the first upgrade. Even a successful probe cannot guarantee a subsequent launch at a different installation path. No security policy, antivirus exclusion or elevation is changed by AmpSpread. Detailed failures go to `%LOCALAPPDATA%\AmpSpread\Updates\update_errors.log`.
 
@@ -88,6 +89,5 @@ and [Smart App Control](https://learn.microsoft.com/en-us/windows/apps/develop/s
   vendor's total board-power reading.
 - A saved replay's selected sample may be below 0.850 A; the history cutoff
   applies to the event's peak, not every captured sample.
-- Optional GPU sensors can be disabled in Settings / Tools. Missing or unsupported GPU sensors stay unavailable. Minimize the window and leave full-session recording off when it is not needed to reduce monitoring overhead.
+- Optional GPU sensors can be disabled in Settings. Missing or unsupported GPU sensors stay unavailable. Minimize the window and leave full-session recording off when it is not needed to reduce monitoring overhead.
 - Native Windows and hardware validation remain necessary; see the validation and performance notes.
-

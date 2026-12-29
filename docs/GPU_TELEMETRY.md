@@ -1,6 +1,6 @@
-# NVIDIA telemetry — v9.8.78
+# NVIDIA telemetry — v9.8.86
 
-NVIDIA power, core, memory and hotspot reads run inside the app on one background
+NVIDIA power, 12VHPWR voltage, core, memory and hotspot reads run inside the app on one background
 worker. No GPU child process, service, external sensor app or elevation request
 is used. The pre-selector NVML/NVAPI implementation is restored.
 
@@ -34,3 +34,10 @@ NVIDIA behavior were not executed in the build environment.
 Polling changes re-arm the current worker timer without reopening native libraries
 or resetting extrema. Display lifetime follows the configured cadence while
 original timestamps remain intact. See STARTUP_AND_GPU_POLLING.md.
+
+The new dedicated connector voltage query uses identified NVAPI rail 218,
+class 8 on characterized desktop RTX 5090/5080 models. See
+GPU_CONNECTOR_VOLTAGE.md. The PCIe slot voltage is not queried for display.
+
+The estimated drop row uses separate time-stamped PSU and GPU readings.
+See VOLTAGE_DROP.md for timing, logs and readings by load.

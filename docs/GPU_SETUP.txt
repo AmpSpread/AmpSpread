@@ -1,9 +1,15 @@
-AmpSpread v9.8.78 GPU readings
+AmpSpread v9.9.0 GPU readings
+
+GPU power comes from NVIDIA's nvmlDeviceGetPowerUsage in milliwatts.
+AmpSpread divides by 1,000 to display watts. GPU tools shows whether the
+driver is responding. Unavailable readings stay blank. Six PSU pin currents
+only contribute to the separate connector analysis. Independent polling and
+averaging can cause differences from other applications.
 
 Launch AmpSpread normally and start monitoring. Core, memory and hotspot reads
 start automatically inside AmpSpread using the original NVIDIA sensor path.
 There is no GPU selector, GPU helper process, service or Admin GPU reader button.
-GPU polling is selectable from 1000 to 10000 ms in Settings / Tools; default 1000 ms. GPU tools shows status and offers Retry.
+GPU polling is selectable from 1000 to 10000 ms in Settings. The default is 1000 ms. GPU tools shows status and offers Retry.
 
 The old RTX 50 hotspot reader is enabled automatically. Public NVML hottest-die
 is a fallback. Driver sensor support and permissions still apply; the app cannot
@@ -13,3 +19,10 @@ prompt is issued automatically. Unsupported or denied values stay unavailable.
 Only a single NVIDIA GPU is supported automatically in this revision. Ambiguous
 multiple-card configurations fail rather than mix readings from different cards.
 Native Windows / RTX 5090 behavior needs PC testing.
+
+Sensors shows GPU input voltage on characterized RTX 5090/5080 desktop
+cards. It does not require HWiNFO. GPU tools reports optional query failures.
+Compare with HWiNFO on actual hardware before trusting the new sensor.
+
+The estimated drop row uses separate time-stamped PSU and GPU readings.
+See VOLTAGE_DROP.md for timing, logs and comparisons by load.

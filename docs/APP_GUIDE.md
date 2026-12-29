@@ -10,54 +10,28 @@
 
 AmpSpread is a compact Windows monitoring application for compatible MSI power
 supplies. It displays individual pin currents, current imbalance, PSU telemetry
-and recorded events in the Meridian interface.
+and saved events.
 
 **[Download the latest release](https://github.com/AmpSpread/AmpSpread/releases/latest)** ·
 [Installation](https://github.com/AmpSpread/AmpSpread/blob/main/docs/INSTALLATION.md) · [Changelog](https://github.com/AmpSpread/AmpSpread/blob/main/CHANGELOG.md) ·
 [Report a problem](https://github.com/AmpSpread/AmpSpread/issues)
 
-## Latest: v9.8.78 — Startup, GPU polling and diagnostics
+## Desktop v9.9.0
 
-New since v9.8.73: Windows sign-in startup, independent 1000–10000 ms GPU polling,
-process resource diagnostics and bounded performance CSVs, more efficient timeline
-drawing, and improved NVIDIA recovery. GPU readings run inside AmpSpread, with
-no GPU helper process or admin-reader button. The original automatic RTX 50
-hotspot path remains with a public NVIDIA fallback; driver permissions still apply.
+The two rightmost **Monitor** cards keep the session peak and current spread in view as you inspect history. The six traces and the raw spread plot share a time axis. Use the wheel to zoom, left-drag to pan and Ctrl-drag to export a range. See [timeline controls](TIMELINE.md).
 
-Save Settings to apply polling or startup changes. PSU pin sampling stays at
-100–1000 ms; other PSU readings keep their one-second target. Spread formulas,
-alarms, fan controls and Top 5/replay behavior are retained. Proposed Top 5 and
-aggressive optimization ideas are not included in this release.
+- **[Pin analysis](PIN_ANALYSIS.md)** tracks all loads and 350–600 W over the session and the last 60 seconds. Review mean and RMS currents, high and low shares, load coverage, threshold excursions and matched voltage pairs. Export CSV saves the live summaries.
+- **Sensors** keeps separate statistics at each sensor’s cadence. Click a label to reorder rows. Session statistics remain after Stop.
+- **[Sessions](SESSION_GUIDE.md)** saves summaries, notes and local reports. It includes response review, recorder diagnostics, optional alerts, profiles and raw range export. A summary does not contain every poll. For that, enable **Record complete session to CSV** in Settings before a run.
+- **History** holds saved events and incidents. **Analyze** reads completed recordings without a PSU and exports reports. Match time bounds when comparing a file to a snapshot from a running session.
 
-280 portable tests passed with race detection (425 including subtests). Windows
-build/vet and packaged update authentication/tamper checks passed. Native Windows
-startup/login, GUI and physical hardware verification remain outstanding.
-See [all changes since v9.8.73](https://github.com/AmpSpread/AmpSpread/blob/main/docs/RELEASE_NOTES_v9.8.78.md) and
-[build validation](https://github.com/AmpSpread/AmpSpread/blob/main/docs/VALIDATION_v9.8.78.json).
-
-## What it does
-
-- Monitor all six connector pin currents on the selected PSU port, total current and current/average/maximum spread.
-- Compare current, session-average and session-maximum six-pin deviation in small grey captions.
-- Optionally view NVIDIA board power, core/memory temperatures and supported hotspot readings.
-- Keep the top five qualified spread events in a compact event list; click
-  any listed event to replay it, regardless of spread.
-- Switch between current bars and a timeline, and between normal and compact layouts.
-- View PSU output, measured voltage and voltage statistics, efficiency, rail currents,
-  temperature, fan speed and firmware alarm status.
-- Record software alarm incidents and qualified spread replays, including samples
-  before and after the event.
-- Replay a capture with selected-point spread, high/low pin readings, playback,
-  a sample slider, graph selection, zoom and pan.
-- Analyze completed CSV logs offline and export a PNG report or summary CSV.
-- Configure software thresholds, hysteresis, capture windows, consecutive samples,
-  sound and optional CSV recording.
+See [all changes since v9.8.78](RELEASE_NOTES_v9.9.0.md), the [build checks](VALIDATION_v9.9.0.json) and the [Windows checklist](NATIVE_CHECKS_v9.9.0.md).
 
 ## Connector power and optional GPU telemetry
 
-`GPU connector power (W) = sum of six pin currents (A) × measured PSU +12V voltage (V)`
+`Estimated connector power (W) = sum of six pin currents (A) × measured PSU +12V voltage (V)`
 
-This measures the monitored connector, excluding motherboard PCIe slot power. PSU-side voltage does not separately measure cable voltage drop. Total PSU output stays separate.
+The load filter uses each poll’s currents and the latest PSU rail voltage before rounding. It excludes PCIe slot power. GPU power comes from NVIDIA NVML. Total PSU output includes other system loads. Supported RTX 5090 and 5080 desktop configurations can also report the [dedicated connector input voltage](GPU_CONNECTOR_VOLTAGE.md). AmpSpread [estimates voltage drop](VOLTAGE_DROP.md) from matched readings. A missing driver value stays blank.
 
 Optional GPU telemetry uses the installed NVIDIA driver through NVML/NVAPI on a
 serialized worker inside AmpSpread. GPU board power is separate from PSU-measured
@@ -91,26 +65,16 @@ logs capped at four 8 MiB files. Minimized windows avoid live redraws and graph
 copies. See [performance guidance](https://github.com/AmpSpread/AmpSpread/blob/main/docs/PERFORMANCE.md); no gaming FPS gain or
 native leak repair is promised.
 
-Enable **Open AmpSpread when I sign in to Windows** in Settings / Tools and save
+Enable **Open AmpSpread when I sign in to Windows** in Settings and save
 to register the current portable EXE for your Windows user. Off by default.
 Uncheck/save to remove it; moving the EXE requires saving from the new location.
 See [startup and GPU polling](https://github.com/AmpSpread/AmpSpread/blob/main/docs/STARTUP_AND_GPU_POLLING.md).
 
-## Live Top 5 replays
+## Top spreads and replays
 
-Every event listed in the live Top 5 is replayable, including events below
-0.850 A. Click an event's box to open it. Its samples stay available in a bounded
-memory cache while that event remains in the Top 5. A larger replacement releases
-the old replay; if it is open, the app returns to Live and clears that view too.
-Resetting or starting a new session also clears the cache.
+Select a **Top spreads** row to inspect 15 seconds around the peak. The arrow opens the event replay. Peaks over 0.400 A qualify for the live list. A larger event can replace an older entry. The live list resets with the session. Replays preserve peak and edge samples when an event outlasts the available buffer.
 
-The cache holds at most five captures with at most 600 samples each at 1000 ms or 6000 at 100 ms. Long events
-keep start, peak and recent windows, with omitted sections identified in replay.
-A peak above 0.4 A qualifies even if brief. Each card shows the peak, its high/low
-pins, and a separate average with analyzed duration. The average uses up to five
-seconds before the peak and continues while spread stays at least 0.5 A; it does
-not mean the peak was sustained for that duration.
-These temporary replays are separate from saved event history below.
+The timeline retains up to 144,000 polls. Review holds a snapshot while monitoring continues. For a permanent record of individual readings, enable full CSV recording before the run.
 
 ## Saved event history
 
@@ -122,7 +86,7 @@ live Top 5 qualification and full-session CSV behavior are unchanged.
 
 ## Installation and updates
 
-Download `AmpSpread-v9.8.78-Windows-x64.zip` from the release's **Assets** list,
+Download `AmpSpread-v9.9.0-Windows-x64.zip` from the release's **Assets** list,
 extract it, close any older AmpSpread instance and run `AmpSpread.exe`.
 Monitoring starts when the app opens. Settings stay in
 `%LOCALAPPDATA%\AmpSpread`. Recordings use that folder by default, or the local
@@ -132,7 +96,7 @@ This EXE has **no Windows Authenticode publisher certificate**. The package's Ed
 or block it. Hosting it on GitHub does not remove that restriction or certify
 the application. See [installation notes](https://github.com/AmpSpread/AmpSpread/blob/main/docs/INSTALLATION.md).
 
-Starting with v9.7.5, choose **Settings / Tools → Check for updates**. Review the
+Starting with v9.7.5, choose **Settings → Check for updates**. Review the
 changelog, then choose **Download update**. AmpSpread keeps monitoring during the
 download. When it is ready, choose **Restart now** to install or **Close** to keep
 using the app and install later. After restarting, the app shows the changelog
@@ -142,9 +106,9 @@ background polling. Versions before v9.7.5 need one manual upgrade to the curren
 From v9.7.7, Restart now checks Windows launch in the background before stopping monitoring. A blocked check leaves the current app open. This does not grant Windows trust or guarantee permission at the final install path; rollback still applies. Older updaters cannot receive this safeguard until upgraded. See [Application Control guidance](https://github.com/AmpSpread/AmpSpread/blob/main/docs/INSTALLATION.md#windows-security-messages).
 
 Press **Win+R** and enter `%LOCALAPPDATA%\AmpSpread` to see the data, or use
-**Settings / Tools → Open app data folder**. `Spread Replays` holds archived
+**Settings → Open app data folder**. `Spread Replays` holds archived
 spread captures, `Alarm History` holds alarm incidents, and `Sessions` holds
-optional full-session CSVs. Lower-spread archives from earlier versions remain
+optional full-session CSVs. Saved summaries live under Sessions-990 in the application data folder. Reports are saved under Reports in the recording folder. Lower-spread archives from earlier versions remain
 in those folders even when hidden in the history list. See [storage details](https://github.com/AmpSpread/AmpSpread/blob/main/docs/DATA_AND_UPDATES.md).
 
 ## Before relying on a reading

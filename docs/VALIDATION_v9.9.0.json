@@ -1,0 +1,43 @@
+{
+  "version": "9.9.0",
+  "go_toolchain": "go1.27.5",
+  "update_signature_public_key": "fad8375798509edfa4eca1600c72a94f7ca58cecda0cc84914f9c3b7954f28f0",
+  "system_dll_policy": "absolute system paths and LOAD_LIBRARY_SEARCH_SYSTEM32 (source verified)",
+  "file": "AmpSpread.exe",
+  "size_bytes": 9897984,
+  "sha256": "2a3e87dfaa3dbff46b630cb3fc03d478f92541b047b9a8c358023b6d80bced63",
+  "architecture": "windows/amd64",
+  "static_import_dlls": [
+    "kernel32.dll"
+  ],
+  "authenticode_present": false,
+  "renderer_injection_entrypoint_scan": "passed (static inspection)",
+  "subsystem": "Windows GUI",
+  "manifest_version": "9.9.0.0",
+  "execution_level": "asInvoker",
+  "icons_present": true,
+  "icons_match_source": true,
+  "runtime_icon_resource_id": 2,
+  "icon_variants": 10,
+  "nvidia_entry_points": [
+    "nvapi_QueryInterface",
+    "nvmlDeviceGetCount_v2",
+    "nvmlDeviceGetFieldValues",
+    "nvmlDeviceGetHandleByIndex_v2",
+    "nvmlDeviceGetName",
+    "nvmlDeviceGetPciInfo_v3",
+    "nvmlDeviceGetPowerUsage",
+    "nvmlDeviceGetTemperature",
+    "nvmlDeviceGetTemperatureV",
+    "nvmlInit_v2",
+    "nvmlShutdown"
+  ],
+  "gpu_read_only_interface_checks": "passed (static inspection)",
+  "hotspot_backend": "six fixed read-only RTX 50 registers enabled automatically; documented NVML hottest-die fallback",
+  "nvapi_register_interface_id": "0x2EB3C140",
+  "external_sensor_backends": "absent",
+  "hotspot_administrator_access": "asInvoker; no GPU elevation or child process; driver access depends on app token",
+  "gpu_startup_handshake": "in-process background worker",
+  "gpu_shutdown": "native cleanup after last query; no forced in-process thread termination",
+  "hardware_validation": "not performed"
+}

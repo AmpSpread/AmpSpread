@@ -1,3 +1,13 @@
+## Session recording in v9.9.0
+
+See [Sessions](SESSION_GUIDE.md) for the current recording queue, sync, rotation, reports, alerts, profiles and summary locations. See [Pin analysis](PIN_ANALYSIS.md) for the full-precision columns and instructions to match the exact snapshot. The versioned notes below also describe older formats.
+
+## v9.9.0 session storage
+
+Each completed session with measurements writes a local summary in the Sessions-990 subfolder of the application data directory. Capture and Import CSV also create summaries. Names, optional notes, aggregate values and up to 128 qualified alert responses live in these JSON files. The app saves profiles in session_preferences.json. It retains existing metadata when you edit a profile. Reports are written locally under Reports in the selected recordings directory. Filenames, run names and notes may be identifying. Review a file before sharing.
+
+Session CSV rotation moves older parts from this recording to Sessions / Archive if configured. There is no automatic deletion. If logging stops because the queue fills, the file may end before the session summary. Consult Sessions → Recorder.
+
 ## v9.8.75 GPU migration
 
 The obsolete gpu_experimental_hotspot key is ignored and removed on the next
@@ -196,3 +206,12 @@ Config stores gpu_poll_interval_ms (1000–10000, default 1000). Windows startup
 is stored only in this user's Run value AmpSpread, not duplicated in config.
 Save Settings adds/removes the quoted current EXE path. No launch-time registry
 mutation occurs. Performance CSVs append GPUPollMS. See STARTUP_AND_GPU_POLLING.md.
+
+## v9.8.85 paired voltage data
+
+Session and incident CSV files append nine columns for auxiliary GPU volts,
+the matched PSU data, signed time difference and estimated voltage drop.
+The original column order is preserved. New incident JSON can contain
+voltage_pair. Pin summaries include paired measurements
+when available. Full recording remains opt-in. Older recordings open as
+before. See VOLTAGE_DROP.md for the schema and timing.
